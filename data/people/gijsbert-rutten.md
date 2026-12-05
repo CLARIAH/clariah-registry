@@ -1,10 +1,11 @@
 ---
-name: "Prof. dr. Gijsbert Rutten"
+honorific_prefix: "Prof. dr."
+given_name: "Gijsbert"
+family_name: "Rutten"
 role: "Member of the Supervisory Board"
 group: supervisory-board
 represents: "Humanities faculties"
 affiliation: "Leiden University"
-email: "info@clariah.nl"
 order: 2
 organisation: leiden
 ---

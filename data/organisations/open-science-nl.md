@@ -1,0 +1,7 @@
+---
+name: "Open Science NL"
+url: "https://www.openscience.nl/"
+kind: funder
+partner: false
+order: 37
+---

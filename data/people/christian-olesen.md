@@ -1,9 +1,10 @@
 ---
-name: "Dr. Christian Olesen"
+honorific_prefix: "Dr."
+given_name: "Christian"
+family_name: "Olesen"
 role: "Education and learning"
 group: coordination-team
 affiliation: "University of Amsterdam"
-email: "info@clariah.nl"
 order: 6
 organisation: uva
 projects: [sshoc-nl]

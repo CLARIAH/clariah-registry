@@ -1,0 +1,9 @@
+---
+name: "European Research Council"
+short: "ERC"
+ror: "https://ror.org/0472cxd90"
+url: "https://erc.europa.eu/"
+kind: funder
+partner: false
+order: 35
+---

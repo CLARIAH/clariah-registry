@@ -1,0 +1,8 @@
+---
+name: "Thematic Digital Competence Centre SSH"
+short: "TDCC-SSH"
+url: "https://tdcc.nl/"
+kind: network
+partner: false
+order: 29
+---

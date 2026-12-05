@@ -5,7 +5,13 @@
   "description": "Front matter of data/people/*. Generated from clariah-website/src/content.config.ts; do not edit by hand.",
   "type": "object",
   "properties": {
-    "name": {
+    "honorific_prefix": {
+      "type": "string"
+    },
+    "given_name": {
+      "type": "string"
+    },
+    "family_name": {
       "type": "string"
     },
     "role": {
@@ -31,10 +37,6 @@
     "represents": {
       "type": "string"
     },
-    "email": {
-      "type": "string",
-      "format": "email"
-    },
     "orcid": {
       "type": "string",
       "format": "uri"
@@ -59,7 +61,8 @@
     }
   },
   "required": [
-    "name",
+    "given_name",
+    "family_name",
     "role",
     "group"
   ],

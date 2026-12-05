@@ -1,10 +1,11 @@
 ---
-name: "Prof. dr. Dirk van Miert"
+honorific_prefix: "Prof. dr."
+given_name: "Dirk"
+family_name: "van Miert"
 role: "Member of the Supervisory Board"
 group: supervisory-board
 represents: "KNAW and NWO research institutes"
 affiliation: "Huygens Institute (KNAW)"
-email: "info@clariah.nl"
 order: 4
 organisation: huygens
 ---

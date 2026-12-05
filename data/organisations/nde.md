@@ -1,0 +1,9 @@
+---
+name: "Dutch Digital Heritage Network"
+short: "NDE"
+ror: "https://ror.org/055622428"
+url: "https://netwerkdigitaalerfgoed.nl/"
+kind: network
+partner: false
+order: 22
+---

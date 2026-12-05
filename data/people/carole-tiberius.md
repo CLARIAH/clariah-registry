@@ -1,9 +1,10 @@
 ---
-name: "Prof. dr. Carole Tiberius"
+honorific_prefix: "Prof. dr."
+given_name: "Carole"
+family_name: "Tiberius"
 role: "CLARIN National Coordinator"
 group: european-coordination
 affiliation: "Leiden University & Dutch Language Institute (INT)"
-email: "info@clariah.nl"
 orcid: "https://orcid.org/0000-0002-7860-5427"
 order: 2
 organisation: leiden

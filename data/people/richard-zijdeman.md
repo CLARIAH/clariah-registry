@@ -1,9 +1,10 @@
 ---
-name: "Dr. Richard Zijdeman"
+honorific_prefix: "Dr."
+given_name: "Richard"
+family_name: "Zijdeman"
 role: "DARIAH National Coordinator"
 group: european-coordination
 affiliation: "International Institute of Social History (IISG), Head of the Data & Augmentation Department"
-email: "info@clariah.nl"
 orcid: "https://orcid.org/0000-0003-3902-3720"
 order: 1
 organisation: iisg

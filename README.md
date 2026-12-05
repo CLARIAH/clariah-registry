@@ -33,7 +33,9 @@ A new website, or a move from GitHub Pages to clariah.nl, leaves this data untou
 ## Structure
 
 ```
-data/<collection>/<id>.md     Markdown with YAML front matter (body = description); organisations are .yaml
+data/<collection>/<id>.md     Markdown with YAML front matter (body = description; organisations: front matter only)
+images/                       photos and logos uploaded via Pages CMS (served by the website at /registry/images/)
+.pages.yml                    Pages CMS configuration (editing forms)
 data/<collection>/_template.* template with all fields and comments
 schemas/<collection>.schema.json   JSON Schema of the front matter
 scripts/validate.py           schema + cross-reference check (runs on every push and pull request)
@@ -58,11 +60,21 @@ clariah-website), so there is one definition of every field. Do not edit `schema
 | projects | Coordination Team, with the CLARIAH lead of the project | Management Board |
 | themes, facilities (portfolio) | Coordination Team | Management Board |
 
-Changes go through a pull request; validation must pass. Once a year, a release of the registry is archived on Zenodo
+Changes made in Git go through a pull request; edits in Pages CMS are commits that are validated right after saving. Once a year, a release of the registry is archived on Zenodo
 (CLARIAH community) with a DOI.
 
 Only public information belongs here. Task plans, applications and draft strategy documents are internal: a project
 record contains a short, indicative summary and names its sources in `sources`.
+
+## Editing without Git (Pages CMS)
+
+Non-technical editors use [Pages CMS](https://pagescms.org): open https://app.pagescms.org, sign in (GitHub, or by
+e-mail invitation from a maintainer; no GitHub account needed), choose this repository, and edit records in forms
+with drop-down lists for organisations, people and projects. Each save is a commit; validation runs automatically and
+the website picks up the change at its next build. In the CMS a reference is stored as a file path
+(`data/organisations/kb.md`); this is equivalent to the id `kb`.
+
+No personal e-mail addresses: the website only shows info@clariah.nl.
 
 ## Validate locally
 

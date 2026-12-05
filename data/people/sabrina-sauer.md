@@ -1,9 +1,10 @@
 ---
-name: "Dr. Sabrina Sauer"
+honorific_prefix: "Dr."
+given_name: "Sabrina"
+family_name: "Sauer"
 role: "Fellowships and ethical, legal and social issues"
 group: coordination-team
 affiliation: "University of Groningen"
-email: "info@clariah.nl"
 order: 5
 organisation: rug
 projects: [sshoc-nl]

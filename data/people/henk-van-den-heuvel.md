@@ -1,10 +1,11 @@
 ---
-name: "Dr. Henk van den Heuvel"
+honorific_prefix: "Dr."
+given_name: "Henk"
+family_name: "van den Heuvel"
 role: "Member of the Supervisory Board"
 group: supervisory-board
 represents: "European research infrastructures (DARIAH-EU and CLARIN ERIC)"
 affiliation: "Radboud University"
-email: "info@clariah.nl"
 order: 5
 organisation: ru
 ---

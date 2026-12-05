@@ -1,10 +1,11 @@
 ---
-name: "Prof. dr. Julia Noordegraaf"
+honorific_prefix: "Prof. dr."
+given_name: "Julia"
+family_name: "Noordegraaf"
 role: "Chair of the Supervisory Board"
 group: supervisory-board
 represents: "Humanities faculties"
 affiliation: "University of Amsterdam"
-email: "info@clariah.nl"
 order: 1
 organisation: uva
 ---

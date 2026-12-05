@@ -1,0 +1,7 @@
+---
+name: "RESILIENCE"
+url: "https://www.resilience-ri.eu/"
+kind: infrastructure
+partner: false
+order: 28
+---

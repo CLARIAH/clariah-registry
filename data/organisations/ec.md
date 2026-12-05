@@ -1,0 +1,8 @@
+---
+name: "European Commission"
+ror: "https://ror.org/00k4n6c32"
+url: "https://commission.europa.eu/"
+kind: funder
+partner: false
+order: 36
+---

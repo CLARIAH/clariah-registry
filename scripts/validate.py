@@ -2,7 +2,8 @@
 
 Checks every record in data/<collection>/ (Markdown with YAML front matter, or YAML):
 1. the front matter against schemas/<collection>.schema.json;
-2. every cross-reference (fields marked "x-references") points to an existing record.
+2. every cross-reference (fields marked "x-references") points to an existing record. A reference is the record's
+   id ("kb") or its file path ("data/organisations/kb.md", as the Pages CMS editor stores it).
 
 Usage (from the repository root):  python3 scripts/validate.py
 Exit code 1 if there are errors.
@@ -32,6 +33,11 @@ def records(collection):
                 continue
             _, fm, body = text.split('---', 2)
             yield path.stem, yaml.safe_load(fm) or {}, body.strip()
+
+
+def to_id(value):
+    """'data/organisations/kb.md' -> 'kb'; ids pass through."""
+    return Path(value).stem if isinstance(value, str) else value
 
 
 def plain(value):
@@ -64,13 +70,13 @@ def main():
             if fm is None:
                 errors.append(f'{where}: {body}')
                 continue
-            fm = plain(fm)
+            fm = {k: x for k, x in plain(fm).items() if x not in ('', None)}  # empty = not filled in
             for e in validator.iter_errors(fm):
                 errors.append(f'{where}: {"/".join(map(str, e.path)) or "(record)"}: {e.message}')
             for field, target in refs.items():
                 values = fm.get(field)
                 for v in values if isinstance(values, list) else [values] if values else []:
-                    if v not in ids.get(target, set()):
+                    if to_id(v) not in ids.get(target, set()):
                         errors.append(f'{where}: {field}: "{v}" is not a record in data/{target}/')
 
     for e in errors:

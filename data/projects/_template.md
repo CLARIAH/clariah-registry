@@ -9,7 +9,6 @@ funder: nwo                         # id in data/organisations
 scheme: "PDI-SSH"                   # optional
 start: 2026                         # optional
 end: 2030                           # optional
-status: active                      # active | completed
 lead: eur                           # optional: consortium lead (organisation id)
 clariah_lead: firstname-lastname    # optional: co-PI on behalf of CLARIAH (people id)
 with: [odissei]                     # optional: co-leading infrastructures

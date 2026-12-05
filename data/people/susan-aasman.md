@@ -1,9 +1,10 @@
 ---
-name: "Prof. dr. Susan Aasman"
+honorific_prefix: "Prof. dr."
+given_name: "Susan"
+family_name: "Aasman"
 role: "Chair of the Management Board"
 group: management-board
 affiliation: "University of Groningen"
-email: "info@clariah.nl"
 order: 1
 organisation: rug
 projects: [sshoc-nl, macroscope]

@@ -1,9 +1,10 @@
 ---
-name: "Dr. Jetze Touber"
+honorific_prefix: "Dr."
+given_name: "Jetze"
+family_name: "Touber"
 role: "Lead Data, Management Board"
 group: management-board
 affiliation: "DANS"
-email: "info@clariah.nl"
 order: 3
 organisation: dans
 projects: [sshoc-nl]

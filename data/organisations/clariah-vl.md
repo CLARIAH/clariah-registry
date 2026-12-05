@@ -1,0 +1,7 @@
+---
+name: "CLARIAH-VL"
+url: "https://clariahvl.hypotheses.org/"
+kind: infrastructure
+partner: false
+order: 27
+---

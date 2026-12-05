@@ -1,0 +1,8 @@
+---
+name: "European Holocaust Research Infrastructure"
+short: "EHRI"
+url: "https://www.ehri-project.eu/"
+kind: infrastructure
+partner: false
+order: 26
+---

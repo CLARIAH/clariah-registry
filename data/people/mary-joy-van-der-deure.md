@@ -1,9 +1,9 @@
 ---
-name: "Mary-Joy van der Deure"
+given_name: "Mary-Joy"
+family_name: "van der Deure"
 role: "Education and Summer School"
 group: coordination-team
 affiliation: "University of Amsterdam"
-email: "info@clariah.nl"
 order: 7
 organisation: uva
 projects: [sshoc-nl]

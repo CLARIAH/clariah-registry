@@ -1,0 +1,8 @@
+---
+name: "Netherlands eScience Center"
+ror: "https://ror.org/00rbjv475"
+url: "https://www.esciencecenter.nl/"
+kind: research-institute
+partner: true
+order: 15
+---

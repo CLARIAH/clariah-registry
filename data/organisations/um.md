@@ -1,0 +1,9 @@
+---
+name: "Maastricht University"
+short: "UM"
+ror: "https://ror.org/02jz4aj89"
+url: "https://www.maastrichtuniversity.nl/"
+kind: university
+partner: true
+order: 8
+---

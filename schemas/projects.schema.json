@@ -44,16 +44,6 @@
     "end": {
       "type": "number"
     },
-    "status": {
-      "type": "string",
-      "enum": [
-        "draft",
-        "active",
-        "deprecated",
-        "retired"
-      ],
-      "default": "active"
-    },
     "lead": {
       "type": "string",
       "x-references": "organisations"
@@ -112,6 +102,16 @@
     "order": {
       "type": "number",
       "default": 99
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated",
+        "retired"
+      ],
+      "default": "active"
     },
     "last_reviewed": {
       "type": "string",

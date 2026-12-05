@@ -1,0 +1,7 @@
+---
+name: "Centerdata"
+url: "https://www.centerdata.nl/"
+kind: research-institute
+partner: false
+order: 31
+---

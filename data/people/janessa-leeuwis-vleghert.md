@@ -1,9 +1,9 @@
 ---
-name: "Janessa Leeuwis-Vleghert"
+given_name: "Janessa"
+family_name: "Leeuwis-Vleghert"
 role: "Communications Officer"
 group: coordination-team
 affiliation: "International Institute of Social History (IISG)"
-email: "info@clariah.nl"
 order: 2
 organisation: iisg
 ---

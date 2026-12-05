@@ -1,0 +1,240 @@
+# Pages CMS (https://pagescms.org): form-based editing of the registry in the browser.
+# Every save is a commit; scripts/validate.py checks it on GitHub. Field definitions mirror
+# schemas/*.schema.json (generated from the website). A reference stores the file path of the
+# referenced record (data/organisations/kb.md); the website and validate.py read it as the id (kb).
+
+media:
+  input: images
+  output: /registry/images   # the website copies registry/images to /registry/images
+  rename: safe
+
+content:
+  # ───────────────────────────── People ─────────────────────────────
+  - name: people
+    label: People
+    icon: UserGroup
+    type: collection
+    path: data/people
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{given_name}-{family_name}.md'
+    view:
+      fields: [family_name, given_name, role, group]
+      primary: family_name
+      sort: [family_name, group, order]
+      search: [given_name, family_name, role]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: honorific_prefix, label: Title, type: string, description: 'Optional, e.g. "Prof. dr." or "Dr."' }
+      - { name: given_name, label: First name, type: string, required: true }
+      - { name: family_name, label: Last name, type: string, required: true, description: 'Including particles, e.g. "van der Deure"' }
+      - { name: role, label: Role in CLARIAH, type: string, required: true, description: Plain language, no acronyms }
+      - name: group
+        label: Group
+        type: select
+        required: true
+        options:
+          values:
+            - { value: supervisory-board, label: Supervisory Board }
+            - { value: management-board, label: Management Board }
+            - { value: european-coordination, label: European Coordination }
+            - { value: coordination-team, label: Coordination Team }
+            - { value: former, label: Former member }
+      - name: organisation
+        label: Organisation
+        type: reference
+        options: { collection: organisations, label: '{fields.name}', search: name }
+      - { name: affiliation, label: Affiliation (free text), type: string, description: 'Shown on the website, e.g. "Leiden University & Dutch Language Institute"' }
+      - { name: represents, label: Represents, type: string, description: Supervisory Board only }
+      - { name: orcid, label: ORCID, type: string, description: 'Full URL, e.g. https://orcid.org/0000-0002-1825-0097. Required for researchers.' }
+      - { name: photo, label: Photo, type: image, description: Square, at least 300 px }
+      - name: projects
+        label: Projects
+        type: reference
+        options: { collection: projects, multiple: true, label: '{fields.title}', search: title }
+      - { name: order, label: Order within group, type: number, default: 99 }
+      - { name: period, label: Period, type: string, description: 'Former members, e.g. "2019–2024"' }
+      - { name: body, label: Short description, type: rich-text, description: 'One to three plain-language sentences. No e-mail addresses: the website only shows info@clariah.nl.' }
+
+  # ───────────────────────────── Organisations ─────────────────────────────
+  - name: organisations
+    label: Organisations
+    icon: Building03
+    type: collection
+    path: data/organisations
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: { template: '{short}.md', field: create }
+    view:
+      fields: [name, short, kind, partner]
+      primary: name
+      sort: [name, kind, order]
+      search: [name, short]
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: short, label: Abbreviation, type: string, description: 'Also used as file name (id), e.g. "kb". Lowercase, no spaces.' }
+      - { name: ror, label: ROR, type: string, description: 'Look up at https://ror.org, full URL' }
+      - { name: url, label: Website, type: string, required: true }
+      - { name: logo, label: Logo, type: image }
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        options: { values: [university, research-institute, heritage, infrastructure, funder, network, company] }
+      - { name: partner, label: CLARIAH-NL partner, type: boolean, default: false, description: Shown on the Partners page }
+      - { name: country, label: Country code, type: string, default: NL }
+      - { name: order, label: Order, type: number, default: 99 }
+
+  # ───────────────────────────── Projects ─────────────────────────────
+  - name: projects
+    label: Projects
+    icon: Folder01
+    type: collection
+    path: data/projects
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: { template: '{acronym}.md', field: create }
+    view:
+      fields: [title, acronym, kind, status]
+      primary: title
+      sort: [title, order]
+      search: [title, acronym]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: acronym, label: Acronym, type: string }
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        options: { values: [{ value: programme, label: Programme }, { value: project, label: Project }] }
+      - name: parent
+        label: Part of programme
+        type: reference
+        options: { collection: projects, label: '{fields.title}', search: title }
+      - { name: summary, label: Summary, type: text, required: true, description: One sentence }
+      - name: funder
+        label: Funder
+        type: reference
+        options: { collection: organisations, label: '{fields.name}', search: name }
+      - { name: scheme, label: Funding scheme, type: string }
+      - { name: grant_id, label: Grant id, type: string }
+      - { name: raid, label: RAiD, type: string }
+      - { name: start, label: Start year, type: number }
+      - { name: end, label: End year, type: number }
+      - name: lead
+        label: Consortium lead
+        type: reference
+        options: { collection: organisations, label: '{fields.name}', search: name }
+      - name: clariah_lead
+        label: Co-PI on behalf of CLARIAH
+        type: reference
+        options: { collection: people, label: '{fields.given_name} {fields.family_name}', search: 'given_name,family_name' }
+      - name: with
+        label: Together with (infrastructures)
+        type: reference
+        options: { collection: organisations, multiple: true, label: '{fields.name}', search: name }
+      - name: partners
+        label: Partners
+        type: reference
+        options: { collection: organisations, multiple: true, label: '{fields.name}', search: name }
+      - name: themes
+        label: Work areas
+        type: reference
+        options: { collection: themes, multiple: true, label: '{fields.title}', search: title }
+      - name: facilities
+        label: Core facilities
+        type: reference
+        options: { collection: facilities, multiple: true, label: '{fields.name}', search: name }
+      - name: contacts
+        label: Contact persons
+        type: reference
+        options: { collection: people, multiple: true, label: '{fields.given_name} {fields.family_name}', search: 'given_name,family_name' }
+      - { name: website, label: Website, type: string }
+      - { name: logo, label: Logo, type: image }
+      - { name: order, label: Order, type: number, default: 99 }
+      - &status
+        name: status
+        label: Publication status
+        type: select
+        default: active
+        options:
+          values:
+            - { value: draft, label: Draft (not shown) }
+            - { value: active, label: Active }
+            - { value: deprecated, label: Deprecated (shown, marked as old) }
+            - { value: retired, label: Retired (not shown) }
+      - &reviewed { name: last_reviewed, label: Last reviewed, type: date, options: { format: yyyy-MM-dd } }
+      - &sources { name: sources, label: Internal sources (not published), type: string, list: true }
+      - { name: body, label: Description, type: rich-text, description: 'What the project does and what CLARIAH contributes. Indicative only: no KPIs or budgets.' }
+
+  # ───────────────────────────── Work areas ─────────────────────────────
+  - name: themes
+    label: Work areas
+    icon: Layers01
+    type: collection
+    path: data/themes
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{title}.md'
+    view: { fields: [title, order], primary: title, sort: [title, order] }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: summary, label: Summary, type: text, required: true }
+      - { name: order, label: Order, type: number, default: 99 }
+      - name: facilities
+        label: Core facilities
+        type: reference
+        options: { collection: facilities, multiple: true, label: '{fields.name}', search: name }
+      - *status
+      - *reviewed
+      - *sources
+      - { name: body, label: Description, type: rich-text }
+
+  # ───────────────────────────── Core facilities ─────────────────────────────
+  - name: facilities
+    label: Core facilities
+    icon: Server
+    type: collection
+    path: data/facilities
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{name}.md'
+    view: { fields: [name, category, kind, access], primary: name, sort: [name, order] }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        options: { values: [research-environment, infrastructure-service, repository, catalogue, dataset] }
+      - name: category
+        label: Portfolio category
+        type: select
+        required: true
+        options: { values: [thematic, generic, discovery] }
+      - name: activities
+        label: Research activities (TaDiRaH)
+        type: select
+        options: { multiple: true, values: [capturing, creating, enriching, analyzing, interpreting, storing, disseminating] }
+      - name: access
+        label: Access
+        type: select
+        options: { values: [{ value: open, label: Open }, { value: login, label: Free, with login }, { value: restricted, label: On request }] }
+      - name: hosts
+        label: Hosted by
+        type: reference
+        options: { collection: organisations, multiple: true, label: '{fields.name}', search: name }
+      - { name: host_note, label: Hosted by (text instead of organisations), type: string }
+      - { name: domain, label: Domain, type: string }
+      - { name: summary, label: Summary, type: text, required: true, description: One sentence }
+      - { name: can_do, label: What researchers can do, type: string, list: true }
+      - { name: url, label: Website, type: string, required: true }
+      - { name: profile, label: Facility Profile URL, type: string, description: 'If the facility publishes a CLARIAH Facility Profile, its description is taken from there' }
+      - { name: software, label: Software (tools.clariah.nl URLs), type: string, list: true }
+      - { name: same_as, label: Same facility elsewhere (URIs), type: string, list: true }
+      - { name: logo, label: Logo, type: image }
+      - { name: order, label: Order, type: number, default: 99 }
+      - *status
+      - *reviewed
+      - *sources
+      - { name: body, label: Extra text (optional), type: rich-text }

@@ -1,9 +1,9 @@
 ---
-name: "Silvia Donker"
+given_name: "Silvia"
+family_name: "Donker"
 role: "Scientific Programme Manager"
 group: coordination-team
 affiliation: "University of Groningen"
-email: "info@clariah.nl"
 order: 1
 organisation: rug
 ---
