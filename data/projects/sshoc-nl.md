@@ -13,6 +13,7 @@ with: [odissei]
 themes: [secure-analysis, data-collection, historical-population-data, media-heritage-data, text-speech-annotation, analysis-environments, linked-data-vocabularies, fair-archiving, support-ethics, education-training]
 facilities: [sane, dans-data-station-ssh]
 contacts: [richard-zijdeman, vania-ferreira]
+logo: "/registry/images/projects/sshoc-nl.png"
 website: "https://sshoc.nl/"
 order: 1
 lead: eur

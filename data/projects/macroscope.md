@@ -12,6 +12,7 @@ with: [odissei]
 partners: [esciencecenter, int, dans, huygens, iisg, meertens, ru, rug, cbs, leiden, uva, uu, vu, centerdata, surf, nisv, kb]
 themes: [secure-analysis, data-collection, historical-population-data, media-heritage-data, text-speech-annotation, analysis-environments, linked-data-vocabularies, support-ethics, education-training]
 facilities: [sane, media-suite]
+logo: "/registry/images/projects/macroscope.png"
 order: 2
 lead: eur
 clariah_lead: susan-aasman
