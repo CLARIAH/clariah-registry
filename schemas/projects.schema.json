@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/clariah/registry/schema/projects.schema.json",
+  "title": "CLARIAH registry: projects",
+  "description": "Front matter of data/projects/*. Generated from clariah-website/src/content.config.ts; do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "acronym": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "programme",
+        "project"
+      ]
+    },
+    "parent": {
+      "type": "string",
+      "x-references": "projects"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "funder": {
+      "type": "string",
+      "x-references": "organisations"
+    },
+    "scheme": {
+      "type": "string"
+    },
+    "grant_id": {
+      "type": "string"
+    },
+    "raid": {
+      "type": "string"
+    },
+    "start": {
+      "type": "number"
+    },
+    "end": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated",
+        "retired"
+      ],
+      "default": "active"
+    },
+    "lead": {
+      "type": "string",
+      "x-references": "organisations"
+    },
+    "clariah_lead": {
+      "type": "string",
+      "x-references": "people"
+    },
+    "with": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "organisations"
+      },
+      "default": []
+    },
+    "partners": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "organisations"
+      },
+      "default": []
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "themes"
+      },
+      "default": []
+    },
+    "facilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "facilities"
+      },
+      "default": []
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "people"
+      },
+      "default": []
+    },
+    "website": {
+      "type": "string",
+      "format": "uri"
+    },
+    "logo": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "default": 99
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "title",
+    "kind",
+    "summary"
+  ],
+  "additionalProperties": false
+}

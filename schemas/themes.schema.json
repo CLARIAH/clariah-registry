@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/clariah/registry/schema/themes.schema.json",
+  "title": "CLARIAH registry: themes",
+  "description": "Front matter of data/themes/*. Generated from clariah-website/src/content.config.ts; do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "default": 99
+    },
+    "facilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "facilities"
+      },
+      "default": []
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated",
+        "retired"
+      ],
+      "default": "active"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "title",
+    "summary"
+  ],
+  "additionalProperties": false
+}

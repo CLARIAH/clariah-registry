@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/clariah/registry/schema/people.schema.json",
+  "title": "CLARIAH registry: people",
+  "description": "Front matter of data/people/*. Generated from clariah-website/src/content.config.ts; do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "supervisory-board",
+        "management-board",
+        "european-coordination",
+        "coordination-team",
+        "former"
+      ]
+    },
+    "organisation": {
+      "type": "string",
+      "x-references": "organisations"
+    },
+    "affiliation": {
+      "type": "string"
+    },
+    "represents": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "orcid": {
+      "type": "string",
+      "format": "uri"
+    },
+    "photo": {
+      "type": "string"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "projects"
+      },
+      "default": []
+    },
+    "order": {
+      "type": "number",
+      "default": 99
+    },
+    "period": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "role",
+    "group"
+  ],
+  "additionalProperties": false
+}

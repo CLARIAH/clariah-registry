@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/clariah/registry/schema/facilities.schema.json",
+  "title": "CLARIAH registry: facilities",
+  "description": "Front matter of data/facilities/*. Generated from clariah-website/src/content.config.ts; do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "research-environment",
+        "infrastructure-service",
+        "repository",
+        "catalogue",
+        "dataset"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "thematic",
+        "generic",
+        "discovery"
+      ]
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "capturing",
+          "creating",
+          "enriching",
+          "analyzing",
+          "interpreting",
+          "storing",
+          "disseminating"
+        ]
+      },
+      "default": []
+    },
+    "access": {
+      "type": "string",
+      "enum": [
+        "open",
+        "login",
+        "restricted"
+      ]
+    },
+    "same_as": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "default": []
+    },
+    "profile": {
+      "type": "string",
+      "format": "uri"
+    },
+    "software": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "default": []
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "organisations"
+      },
+      "default": []
+    },
+    "host_note": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "can_do": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "logo": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "default": 99
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated",
+        "retired"
+      ],
+      "default": "active"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "name",
+    "kind",
+    "category",
+    "summary",
+    "url"
+  ],
+  "additionalProperties": false
+}

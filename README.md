@@ -1,0 +1,78 @@
+# CLARIAH registry
+
+Structured, public master data about **CLARIAH-NL as an organisation**: who the partners are, who does what, which
+projects CLARIAH takes part in and what it contributes, which work areas it organises its work in, and which core
+facilities make up its portfolio.
+
+This is information that only CLARIAH itself maintains. Everything that has another owner stays with that owner and is
+only *referred to* here:
+
+| Information | Owner and source of truth | In this registry |
+|---|---|---|
+| Partners, roles, people | **CLARIAH-NL** | `data/organisations/`, `data/people/` |
+| Projects and CLARIAH's role in them | **CLARIAH-NL** (public, indicative summary; plans stay internal) | `data/projects/` |
+| Work areas | **CLARIAH-NL** | `data/themes/` |
+| Core facility portfolio | **CLARIAH-NL** (which facilities, and why) | `data/facilities/` |
+| What a facility offers in detail | the facility, in its [CLARIAH Facility Profile](https://github.com/roelandordelman/clariah-website/tree/main/docs/facility-profile) | a `profile:` link |
+| Software | the code repository (codemeta), harvested by [tools.clariah.nl](https://tools.clariah.nl) | `software:` links |
+| Collections and datasets | the institutions, via the NDE Dataset Register | links in facility profiles |
+| Publications | OpenAlex, Zotero | not here |
+| Organisation identities | [ROR](https://ror.org) | `ror:` |
+| Person identities | [ORCID](https://orcid.org) | `orcid:` |
+
+## Consumers
+
+The registry has no user interface of its own. It is read by:
+
+- the **CLARIAH website** ([clariah-website](https://github.com/roelandordelman/clariah-website)), which renders it and
+  publishes it as schema.org JSON-LD (`/api/*.json`, `/llms.txt`);
+- later: a CLARIAH **MCP server** and **assistant**, and anyone else who wants to reuse the data.
+
+A new website, or a move from GitHub Pages to clariah.nl, leaves this data untouched.
+
+## Structure
+
+```
+data/<collection>/<id>.md     Markdown with YAML front matter (body = description); organisations are .yaml
+data/<collection>/_template.* template with all fields and comments
+schemas/<collection>.schema.json   JSON Schema of the front matter
+scripts/validate.py           schema + cross-reference check (runs on every push and pull request)
+```
+
+The file name is the record's id. Records refer to each other by id (`organisation: kb`, `projects: [sshoc-nl]`);
+a reference to a non-existing id fails validation. Field definitions and the schema.org mapping are documented in the
+website repository (`docs/data-model.md`).
+
+Lifecycle: projects, work areas and facilities have `status` (`draft` → `active` → `deprecated` → `retired`);
+only `active` and `deprecated` records are published. `last_reviewed` records when the content was last checked;
+`sources` records internal provenance for editors and is never published.
+
+The schemas are currently generated from the website's content schema (`npm run registry:schemas` in
+clariah-website), so there is one definition of every field. Do not edit `schemas/` by hand.
+
+## Maintenance (proposal)
+
+| Collection | Maintained by | Reviewed by |
+|---|---|---|
+| organisations, people | Coordination Team | — |
+| projects | Coordination Team, with the CLARIAH lead of the project | Management Board |
+| themes, facilities (portfolio) | Coordination Team | Management Board |
+
+Changes go through a pull request; validation must pass. Once a year, a release of the registry is archived on Zenodo
+(CLARIAH community) with a DOI.
+
+Only public information belongs here. Task plans, applications and draft strategy documents are internal: a project
+record contains a short, indicative summary and names its sources in `sources`.
+
+## Validate locally
+
+```bash
+pip install jsonschema pyyaml
+python3 scripts/validate.py
+```
+
+## Status
+
+Pilot, hosted on a personal GitHub account. When the content and structure are agreed, the repository moves to the
+CLARIAH GitHub organisation; identifiers (`https://clariah.nl/...`, planned `https://w3id.org/clariah/...`) do not
+change with that move.
