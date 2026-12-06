@@ -4,8 +4,8 @@ given_name: Susan
 family_name: Aasman
 role: Chair of the Management Board
 group: management-board
-organisation: rug
-affiliation: University of Groningen
+organisation: data/organisations/rug.md
+affiliation: Centre for Digital Humanities
 orcid: https://orcid.org/0000-0003-1675-2998
 photo: /registry/images/20260309-160935.jpg
 projects:
