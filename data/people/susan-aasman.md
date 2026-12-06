@@ -7,7 +7,7 @@ group: management-board
 organisation: data/organisations/rug.md
 affiliation: Centre for Digital Humanities
 orcid: https://orcid.org/0000-0003-1675-2998
-photo: /registry/images/20260309-160935.jpg
+photo: /registry/images/vergoot-susan.jpg
 projects:
   - sshoc-nl
   - macroscope
