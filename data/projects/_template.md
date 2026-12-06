@@ -7,6 +7,8 @@ parent: pdi-ssh                     # optional: id of the programme
 summary: "One sentence: what the project does."
 funder: nwo                         # id in data/organisations
 scheme: "PDI-SSH"                   # optional
+grant_id: "184.037.001"             # optional: funder file / award number
+grant_doi: "10.61686/QNBFQ52894"    # optional: Crossref grant DOI, without https://doi.org/
 start: 2026                         # optional
 end: 2030                           # optional
 lead: eur                           # optional: consortium lead (organisation id)

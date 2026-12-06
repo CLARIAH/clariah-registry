@@ -117,7 +117,8 @@ content:
         type: reference
         options: { collection: organisations, label: '{fields.name}', search: name }
       - { name: scheme, label: Funding scheme, type: string }
-      - { name: grant_id, label: Grant id, type: string }
+      - { name: grant_id, label: Grant number, type: string, description: 'Funder file number, e.g. 184.037.001' }
+      - { name: grant_doi, label: Grant DOI, type: string, description: 'Persistent id of the grant, e.g. 10.61686/QNBFQ52894 (without https://doi.org/)' }
       - { name: raid, label: RAiD, type: string }
       - { name: start, label: Start year, type: number }
       - { name: end, label: End year, type: number }

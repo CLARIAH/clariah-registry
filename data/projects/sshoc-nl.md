@@ -6,6 +6,7 @@ summary: "The Social Sciences and Humanities Open Cloud for the Netherlands: sha
 funder: nwo
 scheme: "NWO Large-scale Research Infrastructure (National Roadmap)"
 grant_id: "184.036.020"
+grant_doi: "10.61686/HJNII42376"
 start: 2024
 end: 2033
 status: active

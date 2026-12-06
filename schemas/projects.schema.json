@@ -35,6 +35,13 @@
     "grant_id": {
       "type": "string"
     },
+    "grant_doi": {
+      "type": "string",
+      "pattern": "^10\\.\\d{4,9}\\/\\S+$",
+      "errorMessage": {
+        "pattern": "DOI without https://doi.org/"
+      }
+    },
     "raid": {
       "type": "string"
     },

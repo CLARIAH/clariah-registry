@@ -5,6 +5,8 @@ kind: programme
 summary: "A population-level research infrastructure to observe and understand how Dutch society changes over time."
 funder: nwo
 scheme: "NWO Large-scale Research Infrastructure (National Roadmap)"
+grant_id: "184.037.001"
+grant_doi: "10.61686/QNBFQ52894"
 start: 2026
 end: 2035
 status: active
