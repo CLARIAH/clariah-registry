@@ -62,6 +62,10 @@
       "type": "string",
       "format": "uri"
     },
+    "publications": {
+      "type": "string",
+      "format": "uri"
+    },
     "software": {
       "type": "array",
       "items": {

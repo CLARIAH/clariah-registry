@@ -231,6 +231,7 @@ content:
       - { name: can_do, label: What researchers can do, type: string, list: true }
       - { name: url, label: Website, type: string, required: true }
       - { name: profile, label: Facility Profile URL, type: string, description: 'If the facility publishes a CLARIAH Facility Profile, its description is taken from there' }
+      - { name: publications, label: Publication list URL, type: string, description: 'If the facility keeps its own checked list of publications (CLARIAH Publication List), they are taken from there' }
       - { name: software, label: Software (tools.clariah.nl URLs), type: string, list: true }
       - { name: same_as, label: Same facility elsewhere (URIs), type: string, list: true }
       - { name: logo, label: Logo, type: image }
