@@ -1,8 +1,8 @@
 # CLARIAH registry
 
 Structured, public master data about **CLARIAH-NL as an organisation**: who the partners are, who does what, which
-projects CLARIAH takes part in and what it contributes, which work areas it organises its work in, and which core
-facilities make up its portfolio.
+projects CLARIAH takes part in and what it contributes, which work areas it organises its work in, which core
+facilities make up its portfolio, and which labs and centres form its local network.
 
 This is information that only CLARIAH itself maintains. Everything that has another owner stays with that owner and is
 only *referred to* here:
@@ -13,10 +13,11 @@ only *referred to* here:
 | Projects and CLARIAH's role in them | **CLARIAH-NL** (public, indicative summary; plans stay internal) | `data/projects/` |
 | Work areas | **CLARIAH-NL** | `data/themes/` |
 | Core facility portfolio | **CLARIAH-NL** (which facilities, and why) | `data/facilities/` |
+| Local network: DH labs and centres (Roadmap B2) | **CLARIAH-NL**, with the labs | `data/labs/` |
 | What a facility offers in detail | the facility, in its [CLARIAH Facility Profile](https://github.com/roelandordelman/clariah-website/tree/main/docs/facility-profile) | a `profile:` link |
 | Software | the code repository (codemeta), harvested by [tools.clariah.nl](https://tools.clariah.nl) | `software:` links |
 | Collections and datasets | the institutions, via the NDE Dataset Register | links in facility profiles |
-| Publications | OpenAlex, Zotero | not here |
+| Publications | the facilities (their own publication lists), searches in OpenAlex, OpenAIRE, Semantic Scholar and CORE, Zotero; checked by CLARIAH | not here: one file per publication in the website (`src/content/publications/`); a facility's list URL is its `publications:` field |
 | Organisation identities | [ROR](https://ror.org) | `ror:` |
 | Person identities | [ORCID](https://orcid.org) | `orcid:` |
 
@@ -26,7 +27,8 @@ The registry has no user interface of its own. It is read by:
 
 - the **CLARIAH website** ([clariah-website](https://github.com/roelandordelman/clariah-website)), which renders it and
   publishes it as schema.org JSON-LD (`/api/*.json`, `/llms.txt`);
-- later: a CLARIAH **MCP server** and **assistant**, and anyone else who wants to reuse the data.
+- the read-only CLARIAH **MCP server** (in the website repository, `mcp/`), which reads the website's API;
+- later: an assistant, and anyone else who wants to reuse the data.
 
 A new website, or a move from GitHub Pages to clariah.nl, leaves this data untouched.
 
@@ -45,7 +47,7 @@ The file name is the record's id. Records refer to each other by id (`organisati
 a reference to a non-existing id fails validation. Field definitions and the schema.org mapping are documented in the
 website repository (`docs/data-model.md`).
 
-Lifecycle: projects, work areas and facilities have `status` (`draft` → `active` → `deprecated` → `retired`);
+Lifecycle: projects, work areas, facilities and labs have `status` (`draft` → `active` → `deprecated` → `retired`);
 only `active` and `deprecated` records are published. `last_reviewed` records when the content was last checked;
 `sources` records internal provenance for editors and is never published.
 
@@ -59,6 +61,7 @@ clariah-website), so there is one definition of every field. Do not edit `schema
 | organisations, people | Coordination Team | — |
 | projects | Coordination Team, with the CLARIAH lead of the project | Management Board |
 | themes, facilities (portfolio) | Coordination Team | Management Board |
+| labs | Coordination Team, with each lab | — |
 
 Changes made in Git go through a pull request; edits in Pages CMS are commits that are validated right after saving. Once a year, a release of the registry is archived on Zenodo
 (CLARIAH community) with a DOI.
