@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/clariah/registry/schema/labs.schema.json",
+  "title": "CLARIAH registry: labs",
+  "description": "Front matter of data/labs/*. Generated from clariah-website/src/content.config.ts; do not edit by hand.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "short": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "lab",
+        "centre",
+        "dcc",
+        "rse-team"
+      ]
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "organisations"
+      },
+      "default": []
+    },
+    "city": {
+      "type": "string"
+    },
+    "lat": {
+      "type": "number"
+    },
+    "lon": {
+      "type": "number"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "advice",
+          "software",
+          "training",
+          "data",
+          "digitisation",
+          "compute",
+          "community"
+        ]
+      },
+      "default": []
+    },
+    "can_do": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "facilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-references": "facilities"
+      },
+      "default": []
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "contact_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "order": {
+      "type": "number",
+      "default": 99
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated",
+        "retired"
+      ],
+      "default": "active"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "name",
+    "kind",
+    "city",
+    "lat",
+    "lon",
+    "summary",
+    "url"
+  ],
+  "additionalProperties": false
+}

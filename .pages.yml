@@ -240,3 +240,46 @@ content:
       - *reviewed
       - *sources
       - { name: body, label: Extra text (optional), type: rich-text }
+
+  # ───────────────────────────── Labs ─────────────────────────────
+  # Labs, DH centres and other local nodes (Roadmap theme B2). Shown on "Labs near you" with a map.
+  - name: labs
+    label: Labs
+    icon: Location01
+    type: collection
+    path: data/labs
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{name}.md'
+    view: { fields: [name, city, kind], primary: name, sort: [city, name, order] }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: short, label: Short name, type: string }
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        options: { values: [{ value: lab, label: Digital humanities lab }, { value: centre, label: Digital humanities centre }, { value: dcc, label: Data competence centre }, { value: rse-team, label: Research software team }] }
+      - name: hosts
+        label: Part of
+        type: reference
+        options: { collection: organisations, multiple: true, label: '{fields.name}', search: name }
+      - { name: city, label: City, type: string, required: true }
+      - { name: lat, label: Latitude, type: number, required: true, description: 'For the map, e.g. 52.09 (find it on openstreetmap.org: right-click → Show address)' }
+      - { name: lon, label: Longitude, type: number, required: true, description: 'For the map, e.g. 5.12' }
+      - { name: summary, label: Summary, type: text, required: true, description: 'One or two sentences: what the lab is and who it helps' }
+      - name: offers
+        label: Offers
+        type: select
+        options: { multiple: true, values: [{ value: advice, label: Advice }, { value: software, label: Research software }, { value: training, label: Training }, { value: data, label: Data services }, { value: digitisation, label: Digitisation }, { value: compute, label: Computing }, { value: community, label: Community and events }] }
+      - { name: can_do, label: What researchers can do, type: string, list: true }
+      - name: facilities
+        label: Works with (core facilities)
+        type: reference
+        options: { collection: facilities, multiple: true, label: '{fields.name}', search: name }
+      - { name: url, label: Website, type: string, required: true }
+      - { name: contact_url, label: Contact page, type: string, description: 'A contact page, never a personal e-mail address' }
+      - { name: order, label: Order, type: number, default: 99 }
+      - *status
+      - *reviewed
+      - *sources
