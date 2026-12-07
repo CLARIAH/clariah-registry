@@ -34,9 +34,18 @@ A new website, or a move from GitHub Pages to clariah.nl, leaves this data untou
 
 Changes here go online when the website is rebuilt: every night, or straight away with the **Publish website**
 button in the Pages CMS sidebar (`.github/workflows/publish-website.yml`, which validates the registry and then starts
-the website's deploy). That workflow needs the repository secret `WEBSITE_DEPLOY_TOKEN`: a fine-grained token with
-access to the website repository only and the permission *Actions: Read and write*. When the website moves, set the
-repository variable `WEBSITE_REPO`.
+the website's deploy). That workflow needs the repository secret `WEBSITE_DEPLOY_TOKEN` (set on 7 December 2026):
+
+1. Create a fine-grained personal access token at <https://github.com/settings/personal-access-tokens/new>
+   (account menu → Settings → Developer settings → Fine-grained tokens): repository access *Only select
+   repositories* → the website repository; permission *Actions: Read and write*; nothing else.
+2. Store it in this repository under Settings → Secrets and variables → Actions as `WEBSITE_DEPLOY_TOKEN`
+   (or `gh secret set WEBSITE_DEPLOY_TOKEN -R <owner>/clariah-registry`).
+
+The token expires (its expiry date is set when it is created) and belongs to the account that created it. When it
+expires, the button fails with an error naming `WEBSITE_DEPLOY_TOKEN`; repeat both steps. When the repositories move
+to the CLARIAH organisation, replace it with a token or GitHub App owned by the organisation, and set the repository
+variable `WEBSITE_REPO` to the new website repository.
 
 ## Structure
 
