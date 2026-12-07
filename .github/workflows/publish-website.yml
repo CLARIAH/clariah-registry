@@ -1,0 +1,62 @@
+name: Publish website
+
+# Started from the "Publish website" button in Pages CMS (root-level action in .pages.yml), or by hand.
+# Rebuilds the CLARIAH website so changes in this registry go online, and waits until it is done, so the
+# button in Pages CMS shows whether publishing succeeded.
+#
+# Needs the repository secret WEBSITE_DEPLOY_TOKEN: a fine-grained GitHub token with access to the website
+# repository only, permission "Actions: Read and write". The website repository can be changed with the
+# repository variable WEBSITE_REPO.
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context as JSON
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-website
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.WEBSITE_DEPLOY_TOKEN }}
+      WEBSITE_REPO: ${{ vars.WEBSITE_REPO || 'roelandordelman/clariah-website' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the registry first
+        run: |
+          pip install --quiet jsonschema pyyaml
+          python3 scripts/validate.py
+      - name: Start the website build and wait for it
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The secret WEBSITE_DEPLOY_TOKEN is not set; ask the administrator."
+            exit 1
+          fi
+          started=$(date -u -d '-15 seconds' +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run deploy.yml -R "$WEBSITE_REPO"
+          run_id=""
+          for i in $(seq 1 30); do
+            sleep 5
+            run_id=$(gh run list -R "$WEBSITE_REPO" -w deploy.yml -e workflow_dispatch -L 5 \
+              --json databaseId,createdAt -q "[.[] | select(.createdAt >= \"$started\")][-1].databaseId")
+            [ -n "$run_id" ] && break
+          done
+          if [ -z "$run_id" ]; then
+            echo "::error::The website build did not start."
+            exit 1
+          fi
+          echo "Website build: https://github.com/$WEBSITE_REPO/actions/runs/$run_id"
+          gh run watch "$run_id" -R "$WEBSITE_REPO" --exit-status --interval 15 > /dev/null
+          echo "The website is updated."

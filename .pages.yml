@@ -8,6 +8,19 @@ media:
   output: /registry/images   # the website copies registry/images to /registry/images
   rename: safe
 
+# A button in the sidebar: rebuilds the website so the changes made here go online (a few minutes).
+# Without it, changes go online with the nightly build. Workflow: .github/workflows/publish-website.yml.
+actions:
+  - name: publish-website
+    label: Publish website
+    icon: Rocket01
+    workflow: publish-website.yml
+    scope: sidebar
+    confirm:
+      title: Publish the website now?
+      message: Rebuilds the CLARIAH website with all changes made in the registry. This takes a few minutes. You can make several changes first and publish once.
+      button: Publish
+
 content:
   # ───────────────────────────── People ─────────────────────────────
   - name: people

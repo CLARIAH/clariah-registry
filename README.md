@@ -32,12 +32,18 @@ The registry has no user interface of its own. It is read by:
 
 A new website, or a move from GitHub Pages to clariah.nl, leaves this data untouched.
 
+Changes here go online when the website is rebuilt: every night, or straight away with the **Publish website**
+button in the Pages CMS sidebar (`.github/workflows/publish-website.yml`, which validates the registry and then starts
+the website's deploy). That workflow needs the repository secret `WEBSITE_DEPLOY_TOKEN`: a fine-grained token with
+access to the website repository only and the permission *Actions: Read and write*. When the website moves, set the
+repository variable `WEBSITE_REPO`.
+
 ## Structure
 
 ```
 data/<collection>/<id>.md     Markdown with YAML front matter (body = description; organisations: front matter only)
 images/                       photos and logos uploaded via Pages CMS (served by the website at /registry/images/)
-.pages.yml                    Pages CMS configuration (editing forms)
+.pages.yml                    Pages CMS configuration (editing forms, Publish website button)
 data/<collection>/_template.* template with all fields and comments
 schemas/<collection>.schema.json   JSON Schema of the front matter
 scripts/validate.py           schema + cross-reference check (runs on every push and pull request)
