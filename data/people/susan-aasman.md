@@ -5,7 +5,9 @@ family_name: Aasman
 role: Chair of the Management Board
 group: management-board
 organisation: data/organisations/rug.md
-affiliation: Centre for Digital Humanities
+affiliation: >-
+  Centre for Media and Journalism Studies & Centre for Digital Humanities,
+  Rijksuniversiteit Groningen
 orcid: https://orcid.org/0000-0003-1675-2998
 photo: /registry/images/vergoot-susan.jpg
 projects:
