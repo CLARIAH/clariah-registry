@@ -12,11 +12,12 @@ can_do:
   - "Get guidance when you are new to digital tools in research or teaching"
   - "Experiment with extended reality, 3D scanning and 3D printing, for example for cultural heritage"
   - "Work on group projects, including podcasts, in a shared project space"
-facilities: []
+facilities: [pure3d]
 url: "https://www.maastrichtuniversity.nl/plant"
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-08
 status: active
 order: 6
 sources:
   - "https://www.maastrichtuniversity.nl/plant"
+  - "https://www.maastrichtuniversity.nl/news/costas-papadopoulos-awarded-open-science-nl-grant"
 ---
