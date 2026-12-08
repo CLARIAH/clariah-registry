@@ -11,5 +11,5 @@ can_do:
   - "Find persons, places, concepts and subjects in shared vocabularies"
   - "Link your data to the same terms that heritage institutions use"
 url: "https://termennetwerk.netwerkdigitaalerfgoed.nl/"
-order: 10
+order: 11
 ---

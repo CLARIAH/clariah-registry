@@ -11,5 +11,5 @@ can_do:
   - "Find corpora, lexicons and speech collections from across Europe"
   - "Discover tools for processing language data"
 url: "https://vlo.clarin.eu/"
-order: 11
+order: 12
 ---

@@ -12,5 +12,5 @@ can_do:
   - "See licences and how to access the data"
   - "Register your own dataset so others can find it"
 url: "https://datasetregister.netwerkdigitaalerfgoed.nl/"
-order: 9
+order: 10
 ---
