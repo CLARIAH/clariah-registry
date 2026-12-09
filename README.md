@@ -14,7 +14,7 @@ only *referred to* here:
 | Work areas | **CLARIAH-NL** | `data/themes/` |
 | Core facility portfolio | **CLARIAH-NL** (which facilities, and why) | `data/facilities/` |
 | Local network: DH labs and centres (Roadmap B2) | **CLARIAH-NL**, with the labs | `data/labs/` |
-| What a facility offers in detail | the facility, in its [CLARIAH Facility Profile](https://github.com/roelandordelman/clariah-website/tree/main/docs/facility-profile) | a `profile:` link |
+| What a facility offers in detail | the facility, in its [CLARIAH Facility Profile](https://github.com/CLARIAH/clariah-website/tree/main/docs/facility-profile) | a `profile:` link |
 | Software | the code repository (codemeta), harvested by [tools.clariah.nl](https://tools.clariah.nl) | `software:` links |
 | Collections and datasets | the institutions, via the NDE Dataset Register | links in facility profiles |
 | Publications | the facilities (their own publication lists), searches in OpenAlex, OpenAIRE, Semantic Scholar and CORE, Zotero; checked by CLARIAH | not here: one file per publication in the website (`src/content/publications/`); a facility's list URL is its `publications:` field |
@@ -25,7 +25,7 @@ only *referred to* here:
 
 The registry has no user interface of its own. It is read by:
 
-- the **CLARIAH website** ([clariah-website](https://github.com/roelandordelman/clariah-website)), which renders it and
+- the **CLARIAH website** ([clariah-website](https://github.com/CLARIAH/clariah-website)), which renders it and
   publishes it as schema.org JSON-LD (`/api/*.json`, `/llms.txt`);
 - the read-only CLARIAH **MCP server** (in the website repository, `mcp/`), which reads the website's API;
 - later: an assistant, and anyone else who wants to reuse the data.
@@ -37,15 +37,16 @@ button in the Pages CMS sidebar (`.github/workflows/publish-website.yml`, which 
 the website's deploy). That workflow needs the repository secret `WEBSITE_DEPLOY_TOKEN` (set on 7 December 2026):
 
 1. Create a fine-grained personal access token at <https://github.com/settings/personal-access-tokens/new>
-   (account menu → Settings → Developer settings → Fine-grained tokens): repository access *Only select
-   repositories* → the website repository; permission *Actions: Read and write*; nothing else.
-2. Store it in this repository under Settings → Secrets and variables → Actions as `WEBSITE_DEPLOY_TOKEN`
-   (or `gh secret set WEBSITE_DEPLOY_TOKEN -R <owner>/clariah-registry`).
+   (account menu → Settings → Developer settings → Fine-grained tokens): *Resource owner* **CLARIAH**; repository
+   access *Only select repositories* → `clariah-website`; permission *Actions: Read and write*; nothing else.
+2. If the token is *pending*, an owner of the CLARIAH organisation approves it: CLARIAH → Settings → Personal access
+   tokens → Pending requests.
+3. Store it in this repository under Settings → Secrets and variables → Actions as `WEBSITE_DEPLOY_TOKEN`
+   (or `gh secret set WEBSITE_DEPLOY_TOKEN -R CLARIAH/clariah-registry`).
 
 The token expires (its expiry date is set when it is created) and belongs to the account that created it. When it
-expires, the button fails with an error naming `WEBSITE_DEPLOY_TOKEN`; repeat both steps. When the repositories move
-to the CLARIAH organisation, replace it with a token or GitHub App owned by the organisation, and set the repository
-variable `WEBSITE_REPO` to the new website repository.
+expires, the button fails with an error naming `WEBSITE_DEPLOY_TOKEN`; repeat the steps. The website repository is
+`CLARIAH/clariah-website` (override with the repository variable `WEBSITE_REPO`).
 
 ## Structure
 
@@ -103,6 +104,5 @@ python3 scripts/validate.py
 
 ## Status
 
-Pilot, hosted on a personal GitHub account. When the content and structure are agreed, the repository moves to the
-CLARIAH GitHub organisation; identifiers (`https://clariah.nl/...`, planned `https://w3id.org/clariah/...`) do not
-change with that move.
+Pilot, in the CLARIAH GitHub organisation since 9 December 2026 (before that on a personal account). Identifiers
+(`https://clariah.nl/...`, planned `https://w3id.org/clariah/...`) do not depend on where the repository is hosted.

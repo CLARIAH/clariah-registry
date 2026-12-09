@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.WEBSITE_DEPLOY_TOKEN }}
-      WEBSITE_REPO: ${{ vars.WEBSITE_REPO || 'roelandordelman/clariah-website' }}
+      WEBSITE_REPO: ${{ vars.WEBSITE_REPO || 'CLARIAH/clariah-website' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
