@@ -14,6 +14,7 @@ projects:
   - data/projects/oh-smart.md
   - data/projects/sane.md
   - data/projects/twi-xl.md
+  - data/projects/pdi-ssh.md
 order: 2
 ---
 Translates what researchers need into digital services and workflows that are part of the national research infrastructure.
