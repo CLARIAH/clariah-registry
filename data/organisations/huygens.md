@@ -7,4 +7,7 @@ logo: "/images/partners/logo_huygens_grey.png"
 kind: research-institute
 partner: true
 order: 9
+clarin_centres:
+  - type: C
+    registry: "https://centres.clarin.eu/centre/21"
 ---

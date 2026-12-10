@@ -7,4 +7,11 @@ logo: "/images/partners/logo_Radboud_grey.jpg"
 kind: university
 partner: true
 order: 6
+clarin_centres:
+  - type: C
+    name: "Centre for Language and Speech Technology (CLST)"
+    registry: "https://centres.clarin.eu/centre/40"
+  - type: K
+    name: "Atypical Communication Expertise (ACE)"
+    registry: "https://centres.clarin.eu/centre/61"
 ---

@@ -96,6 +96,19 @@ content:
         options: { values: [university, research-institute, heritage, infrastructure, funder, network, company] }
       - { name: partner, label: CLARIAH-NL partner, type: boolean, default: false, description: Shown on the Partners page }
       - { name: country, label: Country code, type: string, default: NL }
+      - name: clarin_centres
+        label: CLARIN centres
+        description: 'Only when this organisation has a CLARIN centre, as listed in the CLARIN Centre Registry (https://centres.clarin.eu).'
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Type
+            type: select
+            required: true
+            options: { values: [{ value: B, label: B-centre (service centre) }, { value: C, label: C-centre (metadata) }, { value: K, label: K-centre (knowledge centre) }] }
+          - { name: name, label: Name of the centre, type: string, description: Only when it differs from the organisation name }
+          - { name: registry, label: Page in the CLARIN Centre Registry, type: string, required: true, description: 'e.g. https://centres.clarin.eu/centre/22' }
       - { name: order, label: Order, type: number, default: 99 }
 
   # ───────────────────────────── Projects ─────────────────────────────

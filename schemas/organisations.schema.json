@@ -42,6 +42,35 @@
       "type": "string",
       "default": "NL"
     },
+    "clarin_centres": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "B",
+              "C",
+              "K"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "registry": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "type",
+          "registry"
+        ],
+        "additionalProperties": false
+      },
+      "default": []
+    },
     "order": {
       "type": "number",
       "default": 99
