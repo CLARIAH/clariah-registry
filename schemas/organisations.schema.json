@@ -61,6 +61,10 @@
           "registry": {
             "type": "string",
             "format": "uri"
+          },
+          "distributed": {
+            "type": "boolean",
+            "default": false
           }
         },
         "required": [
