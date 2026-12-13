@@ -106,8 +106,8 @@ python3 scripts/validate.py
 
 This registry was set up with the help of generative AI: Anthropic's Claude (through Claude Code) for writing and
 reviewing the schemas and scripts, and for structuring the available information about CLARIAH according to the data
-model; Google's Gemini for code review. Both were used under the institutional licence of the Netherlands Institute
-for Sound & Vision. The ideas, requirements and content come from CLARIAH-NL. Commits made with AI assistance carry a
+model; Google's Gemini for code review. Both were used under the enterprise licences of the Netherlands Institute
+for Sound & Vision; under these licences, the information entered is not used to train the models. The ideas, requirements and content come from CLARIAH-NL. Commits made with AI assistance carry a
 `Co-Authored-By: Claude` line. Every entry is checked by `scripts/validate.py` and by the website build, and the
 content is reviewed by the CLARIAH-NL team, which is responsible for it, in line with the transparency principle of
 the [Netherlands Code of Conduct for Research Integrity](https://www.universiteitenvannederland.nl/en/research-integrity).
